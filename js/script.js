@@ -102,3 +102,52 @@ function setClock(endtime) {
 
 getTimeRemainingTime(deadline);
 setClock(deadline);
+
+// Modal
+
+const modalTriggers = document.querySelectorAll("[data-modal]"),
+  modal = document.querySelector(".modal"),
+  modalClose = document.querySelector("[data-close]"),
+  modalIntervalId = setInterval(showModal, 5000);
+
+function showModal() {
+  modal.classList.toggle("show");
+  document.documentElement.style.overflow = "hidden";
+  clearInterval(modalIntervalId);
+}
+
+function closeModal() {
+  modal.classList.toggle("show");
+  document.documentElement.style.overflow = "";
+}
+
+function showModalByScroll() {
+  if (
+    window.pageYOffset + document.documentElement.clientHeight >=
+    document.documentElement.scrollHeight
+  ) {
+    showModal();
+  }
+}
+
+modalTriggers.forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    showModal();
+  });
+});
+
+modalClose.addEventListener("click", closeModal);
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    closeModal();
+  }
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.code === "Escape" && modal.classList.contains("show")) {
+    closeModal();
+  }
+});
+
+window.addEventListener("scroll", showModalByScroll);
