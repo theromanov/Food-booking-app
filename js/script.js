@@ -151,3 +151,67 @@ window.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("scroll", showModalByScroll);
+
+// Cards
+
+class NewCard {
+  constructor(src, alt, title, descr, price, parentSelector) {
+    this.src = src;
+    this.alt = alt;
+    this.title = title;
+    this.descr = descr;
+    this.currencyRate = 48;
+    this.price = price;
+    this.parent = document.querySelector(parentSelector);
+    this.convertToUAH();
+  }
+
+  convertToUAH() {
+    return (this.price = this.price * this.currencyRate);
+  }
+
+  render() {
+    const element = document.createElement("div");
+    element.innerHTML = `
+        <div class="menu__item">
+            <img src=${this.src} alt=${this.alt}>
+            <h3 class="menu__item-subtitle">${this.title}</h3>
+            <div class="menu__item-descr">${this.descr}</div>
+            <div class="menu__item-divider"></div>
+            <div class="menu__item-price">
+                <div class="menu__item-cost">Price:</div>
+                <div class="menu__item-total"><span>${this.price}</span> UAH/day</div>
+            </div>
+        </div>
+      `;
+
+    this.parent.append(element);
+  }
+}
+
+new NewCard(
+  "img/tabs/vegy.jpg",
+  "vegy",
+  '"Fitness" Menu',
+  'The "Fitness" menu is a new approach to cooking: more fresh vegetables and fruits. A product for active and healthy people. This is a completely new product with an optimal price and high quality!',
+  9,
+  ".menu .container",
+).render();
+
+new NewCard(
+  "img/tabs/elite.jpg",
+  "elite",
+  '"Premium" Menu',
+  'In the "Premium" menu, we use not only beautiful packaging design, but also high-quality preparation of dishes. Red fish, seafood, fruits - a restaurant menu without going to a restaurant!',
+  7,
+  ".menu .container",
+).render();
+
+new NewCard(
+  "img/tabs/post.jpg",
+  "post",
+  '"Lean" Menu',
+  'The "Lean" menu is a careful selection of ingredients: no animal products at all, milk made from almonds, oats, coconut, or buckwheat, and the right amount of protein thanks to tofu and imported vegetarian steaks.',
+  8,
+  ".menu .container",
+).render();
